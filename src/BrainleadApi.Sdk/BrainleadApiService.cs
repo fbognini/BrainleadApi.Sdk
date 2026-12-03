@@ -4,6 +4,7 @@ using BrainleadApi.Sdk.Carts.DeleteCart;
 using BrainleadApi.Sdk.Carts.UpdateCart;
 using BrainleadApi.Sdk.Companies;
 using BrainleadApi.Sdk.Companies.AddCompany;
+using BrainleadApi.Sdk.Companies.GetCompanies;
 using BrainleadApi.Sdk.Companies.UpdateCompany;
 using BrainleadApi.Sdk.People;
 using BrainleadApi.Sdk.People.AddPeople;
@@ -35,7 +36,8 @@ public interface IBrainleadApiService
 
     Task<AddCompanyResponse> AddCompany(AddCompanyRequest request, CancellationToken cancellationToken = default);
     Task<UpdateCompanyResponse> UpdateCompany(int brainleadId, AddCompanyRequest request, CancellationToken cancellationToken = default);
-    
+    Task<List<Company>> GetCompanies(GetCompaniesRequest request, CancellationToken cancellationToken = default);
+
     Task<AddPeopleResponse> AddPeople(AddPeopleRequest request, CancellationToken cancellationToken = default);
     Task<UpdatePeopleResponse> UpdatePeople(int brainleadId, AddPeopleRequest request, CancellationToken cancellationToken = default);
     Task<List<Person>> GetPeople(GetPeopleRequest request, CancellationToken cancellationToken = default);

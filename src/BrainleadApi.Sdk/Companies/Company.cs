@@ -3,10 +3,11 @@
     public class Company
     {
         public int Id { get; set; }
-        public required string Name { get; set; }
+        public string Name { get; set; } = default!;
         public string? Vat { get; set; }
         public string? FiscalCode { get; set; }
-        public required string Email { get; set; }
+        // The search leaves the email out of each company, and System.Text.Json rejects a missing required member.
+        public string? Email { get; set; }
         public string? ExternalId { get; set; }
     }
 }
